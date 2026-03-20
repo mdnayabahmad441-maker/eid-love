@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shahin ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#020b2f; /* deep blue night */
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+/* Stars */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0.3;}
+50%{opacity:1;}
+}
+
+/* Moon */
+.moon{
+position:absolute;
+top:50px;
+right:50px;
+width:90px;
+height:90px;
+border-radius:50%;
+background:#ffffff;
+box-shadow:
+0 0 20px rgba(255,255,255,0.8),
+0 0 50px rgba(255,255,255,0.4),
+0 0 80px rgba(255,255,255,0.2);
+}
+
+/* Screens */
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.active{
+display:flex;
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.95);}
+to{opacity:1; transform:scale(1);}
+}
+
+h1{font-size:2.2rem;}
+p{font-size:1.1rem;line-height:1.8;max-width:90%;}
+
+/* Button */
+button{
+padding:12px 25px;
+border-radius:30px;
+border:none;
+background:white;
+color:#ff4e50;
+font-size:16px;
+margin-top:20px;
+cursor:pointer;
+}
+
+/* Hearts */
+.heart{
+position:absolute;
+font-size:18px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh); opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Glow text */
+.glow{
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 25px #ff4e50;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<!-- 🎵 Romantic Music -->
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-ambient-11072.mp3" loop></audio>
+
+<!-- LOCK SCREEN -->
+<div class="screen active" id="lock">
+<h1>🔐 Enter Secret</h1>
+<input id="pass" placeholder="Enter name..." style="padding:10px;border-radius:10px;border:none;">
+<button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+<h1>✨ Eid Mubarak, Shahin ✨</h1>
+<button onclick="next(2)">Tap ❤️</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+<h1 id="typing"></h1>
+<button onclick="next(3)">Next ➜</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="s3">
+<p>
+5 saal…<br>
+aur ye humari pehli Eid hai saath…<br><br>
+Ajeeb si baat hai na…<br>
+hum dono ek dusre ke dil ke sabse kareeb hain…<br><br>
+lekin is physical duniya me sabse door bhi…
+</p>
+<button onclick="next(4)">Next ➜</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="s4">
+<p>
+Shahin… mera bachcha… meri duniya…<br><br>
+meri hamesha se sirf ek hi khwaish rahi hai…<br>
+👉 tumhe khush dekhna…<br><br>
+main Allah se dua karta hoon<br>
+tum hamesha khush raho… hansti raho…
+</p>
+<button onclick="next(5)">Next ➜</button>
+</div>
+
+<!-- Screen 5 -->
+<div class="screen" id="s5">
+<p>
+har buri nazar aur buri cheez se door raho…<br><br>
+Allah tumhe hamesha salamat rakhe…<br><br>
+aur agar meri koi dua kabool ho…<br><br>
+👉 to humein hamesha saath rakhe…
+</p>
+<button onclick="next(6)">Final ❤️</button>
+</div>
+
+<!-- Screen 6 -->
+<div class="screen" id="s6">
+<p class="glow">
+Buddhu… tum meri zindagi ka wo hissa ho<br>
+jise main kabhi alag nahi kar sakta…<br><br>
+
+I loved you… I love you…<br>
+and I’ll love you forever… 💖<br><br>
+
+You are my life… you are my everything…<br><br>
+
+🌙 Eid Mubarak to you…<br>
+to us…<br>
+and to our families… ❤️
+</p>
+</div>
+
+<script>
+// ⭐ stars
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+star.style.animationDuration=(Math.random()*3+1)+"s";
+document.body.appendChild(star);
+}
+
+// unlock
+function unlock(){
+let val=document.getElementById("pass").value.toLowerCase();
+if(val==="shahin ahmad"){
+document.getElementById("music").play();
+show("s1");
+}else{
+alert("Wrong ❤️");
+}
+}
+
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function next(n){
+if(n===2) typeText();
+show("s"+n);
+if(n===6) startHearts();
+}
+
+// typing
+function typeText(){
+let text="💫 Welcome to my heart, Shahin… 💫";
+let i=0;
+let el=document.getElementById("typing");
+el.innerHTML="";
+function t(){
+if(i<text.length){
+el.innerHTML+=text[i];
+i++;
+setTimeout(t,40);
+}
+}
+t();
+}
+
+// ❤️ hearts
+function startHearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},250);
+}
+</script>
+
+</body>
+</html>
